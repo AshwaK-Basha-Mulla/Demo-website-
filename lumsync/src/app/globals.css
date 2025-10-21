@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  /* LÜMSYNC light theme */
+  --background: #ffffff;
+  --foreground: #0f172a; /* slate-900 */
+  --brand-primary: #7c3aed; /* violet-600 */
+  --brand-secondary: #22d3ee; /* cyan-400 */
+  --muted: #64748b; /* slate-500 */
+  --border: #e5e7eb; /* gray-200 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* LÜMSYNC dark theme */
+    --background: #0b0b10;
+    --foreground: #e5e7eb; /* gray-200 */
+    --brand-primary: #8b5cf6; /* violet-500 */
+    --brand-secondary: #22d3ee; /* cyan-400 */
+    --muted: #94a3b8; /* slate-400 */
+    --border: #1f2937; /* gray-800 */
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--brand-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Utility decorations */
+.subtle-gradient {
+  background-image: radial-gradient(
+      50% 50% at 50% 0%,
+      color-mix(in srgb, var(--brand-primary), transparent 92%) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      50% 50% at 80% 20%,
+      color-mix(in srgb, var(--brand-secondary), transparent 90%) 0%,
+      transparent 60%
+    );
+}
+
+.glass {
+  background-color: color-mix(in srgb, var(--background) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  backdrop-filter: blur(10px);
+}
